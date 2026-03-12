@@ -1,0 +1,91 @@
+@model IEnumerable<Organize4u.Core.Models.Employee>
+
+@{
+    ViewData["Title"] = "Employee Directory";
+    Layout = "_HRLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-5">
+    <div>
+        <h1 class="h2 mb-1" style="font-weight: 800;">Employee Directory</h1>
+        <p class="text-secondary mb-0">Manage and view all team members across the organization.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-premium px-4 py-2">
+        <i class="fas fa-plus-circle me-2"></i> Add Employee
+    </a>
+</div>
+
+<!-- Filters & Search -->
+<div class="row mb-4 align-items-center">
+    <div class="col-lg-7">
+        <div class="hr-search-bar">
+            <i class="fas fa-search text-secondary"></i>
+            <input type="text" class="hr-search-input" placeholder="Search by name, role, or department...">
+        </div>
+    </div>
+    <div class="col-lg-5 d-flex gap-3 justify-content-end">
+        <select class="form-control w-auto border-secondary" style="background: var(--bg-card); color: white;">
+            <option>Department</option>
+        </select>
+        <select class="form-control w-auto border-secondary" style="background: var(--bg-card); color: white;">
+            <option>Role</option>
+        </select>
+        <select class="form-control w-auto border-secondary" style="background: var(--bg-card); color: white;">
+            <option>Status</option>
+        </select>
+    </div>
+</div>
+
+<div class="d-flex gap-2 mb-5 align-items-center">
+    <span class="text-secondary small me-2" style="font-weight: 700;">DEPARTMENTS:</span>
+    <a href="#" class="hr-filter-chip active">All</a>
+    @foreach(var dept in Model.Select(e => e.Department?.Name).Distinct().Where(d => d != null))
+    {
+        <a href="#" class="hr-filter-chip">@dept</a>
+    }
+</div>
+
+<!-- Grid -->
+<div class="row">
+    @foreach (var emp in Model)
+    {
+        <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+            <div class="hr-card employee-card h-100 d-flex flex-column">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <img src="https://ui-avatars.com/api/?name=@emp.FirstName+@emp.LastName&background=random&color=fff&size=56" class="rounded-circle" style="width: 56px; height: 56px;" alt="">
+                    <div>
+                        <h5 class="mb-0" style="font-weight: 700; font-size: 16px;">@emp.FirstName @emp.LastName</h5>
+                        <p class="small mb-0" style="color: var(--accent-green); font-weight: 600;">@emp.Designation</p>
+                    </div>
+                </div>
+
+                <div class="card-info-item">
+                    <i class="fas fa-network-wired"></i> @(emp.Department?.Name ?? "General")
+                </div>
+                <div class="card-info-item">
+                    <i class="fas fa-envelope"></i> @emp.Email
+                </div>
+                <div class="card-info-item mb-4">
+                    <i class="fas fa-phone"></i> @(emp.Phone ?? "+1 (555) 000-0000")
+                </div>
+
+                <div class="mt-auto">
+                    <a asp-action="Details" asp-route-id="@emp.Id" class="btn btn-outline-premium w-100 py-2" style="font-weight: 600;">View Profile</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Pagination -->
+<div class="d-flex justify-content-between align-items-center mt-5">
+    <div class="text-secondary small">Showing 1 to @Model.Count() of @Model.Count() employees</div>
+    <nav>
+        <ul class="pagination pagination-sm mb-0">
+            <li class="page-item disabled"><a class="page-link" style="background: var(--bg-card); border-color: var(--border-color); color: var(--text-secondary);" href="#"><i class="fas fa-chevron-left"></i></a></li>
+            <li class="page-item active"><a class="page-link" style="background: var(--accent-green); border-color: var(--accent-green); color: var(--bg-dark);" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" style="background: var(--bg-card); border-color: var(--border-color); color: white;" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" style="background: var(--bg-card); border-color: var(--border-color); color: white;" href="#"><i class="fas fa-chevron-right"></i></a></li>
+        </ul>
+    </nav>
+</div>
